@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Séjour à La Toussuire — Chalet & Neige 2027</title>
+  <!-- Typographies chaleureuses et élégantes : Playfair Display pour les titres, Plus Jakarta Sans pour le texte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#FAF6F0',
+              200: '#F2EAE0',
+              300: '#E6DCCE',
+            },
+            braise: {
+              50: '#FDF3EE',
+              100: '#FAE2D6',
+              200: '#F2C1AA',
+              500: '#D4693E',
+              600: '#C85A32',
+              700: '#A94623',
+              800: '#84361C',
+            },
+            sapin: {
+              50: '#F1F6F3',
+              100: '#DFECE5',
+              200: '#BCD6C8',
+              600: '#355A4B',
+              700: '#2C4A3E',
+              800: '#21382F',
+              900: '#182922',
+            },
+            bois: {
+              50: '#F8F3EF',
+              100: '#EFE5DC',
+              200: '#DECBB9',
+              500: '#8B624C',
+              600: '#724E3B',
+              700: '#5C4033',
+              800: '#452F25',
+              900: '#2E1F18',
+            }
+          },
+          boxShadow: {
+            warm: '0 8px 30px -12px rgba(92, 64, 51, 0.14)',
+            'warm-sm': '0 2px 12px -4px rgba(92, 64, 51, 0.09)',
+            'warm-lg': '0 16px 40px -14px rgba(69, 47, 37, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Ambiance chalet savoyard : fond crème neige chaude et textures douces */
+    body {
+      background-color: #FAF6F0;
+      background-image:
+        radial-gradient(circle at 8% 0%, rgba(250, 226, 214, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 92% 8%, rgba(223, 236, 229, 0.55) 0%, transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(239, 229, 220, 0.65) 0%, transparent 50%);
+      min-height: 100vh;
+      color: #452F25;
+    }
+
+    /* En-tête immersif chalet enneigé */
+    .chalet-header {
+      background: linear-gradient(125deg, #21382F 0%, #3E2A21 56%, #84361C 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Léger voile dégradé pour garantir un contraste parfait du texte sur l'illustration */
+    .chalet-header-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(24, 41, 34, 0.88) 0%, rgba(46, 31, 24, 0.70) 48%, rgba(46, 31, 24, 0.28) 100%);
+      pointer-events: none;
+    }
+
+    .tab-active {
+      background-color: #2C4A3E;
+      color: #FFFDF9;
+      box-shadow: 0 6px 16px -4px rgba(44, 74, 62, 0.38);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #DECBB9;
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-braise-100 selection:text-bois-900">
+
+  <!-- Notification toast chaleureuse (remplace alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-bois-600/30 bg-bois-900 px-4 py-3 text-sm font-medium text-cream-50 shadow-warm-lg transition-all duration-300">
+    <div class="flex items-center gap-2.5">
+      <span id="toast-icon">🔥</span>
+      <span id="toast-message">Action effectuée</span>
+    </div>
+  </div>
+
+  <!-- En-tête immersif chalet enneigé -->
+  <header class="chalet-header text-cream-50 shadow-warm-lg">
+    <!-- Illustration vectorielle SVG chaleureuse : montagnes enneigées, sapins et petit chalet illuminé -->
+    <svg
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      viewBox="0 0 1200 320"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="skyWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1D332B" />
+          <stop offset="52%" stop-color="#4A3429" />
+          <stop offset="100%" stop-color="#C85A32" />
+        </linearGradient>
+        <linearGradient id="sunGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFE7C7" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#D4693E" stop-opacity="0.1" />
+        </linearGradient>
+        <linearGradient id="mtnBack" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5C4D46" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#2E1F18" stop-opacity="0.95" />
+        </linearGradient>
+        <linearGradient id="mtnFront" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#355A4B" />
+          <stop offset="100%" stop-color="#182922" />
+        </linearGradient>
+        <radialGradient id="windowGlow" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#FFF2CC" />
+          <stop offset="70%" stop-color="#F6B255" />
+          <stop offset="100%" stop-color="#D4693E" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Ciel crépusculaire chaleureux -->
+      <rect width="1200" height="320" fill="url(#skyWarm)" />
+
+      <!-- Lueur douce / soleil couchant derrière les cimes -->
+      <circle cx="965" cy="118" r="115" fill="url(#sunGlow)" opacity="0.32" />
+      <circle cx="965" cy="118" r="46" fill="#FFEBD2" opacity="0.72" />
+
+      <!-- Montagnes lointaines enneigées -->
+      <polygon points="0,320 0,210 140,120 290,195 450,95 620,185 780,82 945,170 1090,100 1200,165 1200,320" fill="url(#mtnBack)" />
+      <!-- Neige sur les crêtes lointaines -->
+      <polygon points="450,95 412,126 436,122 452,136 472,121 492,130" fill="#FAF6F0" opacity="0.88" />
+      <polygon points="780,82 736,118 762,113 782,129 804,112 828,123" fill="#FAF6F0" opacity="0.92" />
+      <polygon points="1090,100 1054,132 1076,127 1092,140 1112,125 1130,134" fill="#FAF6F0" opacity="0.85" />
+      <polygon points="140,120 104,148 128,144 142,155 158,142 174,150" fill="#FAF6F0" opacity="0.78" />
+
+      <!-- Versant intermédiaire -->
+      <path d="M0,320 L0,235 Q240,185 480,228 T960,198 Q1100,188 1200,218 L1200,320 Z" fill="url(#mtnFront)" opacity="0.92" />
+      <!-- Prairie / pente enneigée du premier plan -->
+      <path d="M0,320 L0,268 Q320,248 640,262 T1200,242 L1200,320 Z" fill="#EFE5DC" opacity="0.16" />
+
+      <!-- Sapins enneigés à droite autour du chalet -->
+      <g fill="#182922">
+        <!-- Grand sapin gauche du chalet -->
+        <polygon points="880,175 858,215 902,215" />
+        <polygon points="880,198 852,244 908,244" />
+        <polygon points="880,224 846,274 914,274" />
+        <!-- Neige sur les branches -->
+        <polygon points="880,175 868,197 880,192 892,197" fill="#FAF6F0" opacity="0.85" />
+        <polygon points="880,198 864,222 880,216 896,222" fill="#FAF6F0" opacity="0.78" />
+
+        <!-- Sapin moyen extrême droite -->
+        <polygon points="1135,182 1116,216 1154,216" />
+        <polygon points="1135,204 1111,244 1159,244" />
+        <polygon points="1135,226 1106,270 1164,270" />
+        <polygon points="1135,182 1124,202 1135,198 1146,202" fill="#FAF6F0" opacity="0.82" />
+
+        <!-- Petit sapin fond droite -->
+        <polygon points="1095,202 1081,228 1109,228" />
+        <polygon points="1095,220 1077,252 1113,252" />
+      </g>
+
+      <!-- Petit chalet savoyard chaleureux (droite) -->
+      <g transform="translate(948, 198)">
+        <!-- Halo lumineux chaleureux -->
+        <ellipse cx="52" cy="48" rx="68" ry="38" fill="url(#windowGlow)" opacity="0.45" />
+        <!-- Fumée douce de la cheminée -->
+        <circle cx="80" cy="-6" r="5" fill="#FAF6F0" opacity="0.42" />
+        <circle cx="87" cy="-16" r="7" fill="#FAF6F0" opacity="0.30" />
+        <circle cx="96" cy="-27" r="9" fill="#FAF6F0" opacity="0.18" />
+        <!-- Cheminée -->
+        <rect x="74" y="2" width="12" height="22" rx="2" fill="#5C4033" />
+        <!-- Corps en bois du chalet -->
+        <rect x="14" y="34" width="76" height="44" rx="2" fill="#5C4033" />
+        <rect x="14" y="34" width="76" height="44" rx="2" fill="none" stroke="#3E2A21" stroke-width="1.5" />
+        <!-- Toit incliné recouvert d'une épaisse couche de neige -->
+        <polygon points="0,38 52,2 104,38" fill="#2E1F18" />
+        <path d="M-2,36 L52,0 L106,36 L98,40 L52,9 L6,40 Z" fill="#FAF6F0" />
+        <!-- Fenêtres illuminées (ambiance feu de cheminée) -->
+        <rect x="25" y="47" width="14" height="14" rx="2" fill="#FFE0A3" />
+        <line x1="32" y1="47" x2="32" y2="61" stroke="#5C4033" stroke-width="1.4" />
+        <line x1="25" y1="54" x2="39" y2="54" stroke="#5C4033" stroke-width="1.4" />
+        <rect x="65" y="47" width="14" height="14" rx="2" fill="#FFE0A3" />
+        <line x1="72" y1="47" x2="72" y2="61" stroke="#5C4033" stroke-width="1.4" />
+        <line x1="65" y1="54" x2="79" y2="54" stroke="#5C4033" stroke-width="1.4" />
+        <!-- Porte en bois -->
+        <rect x="46" y="54" width="12" height="24" rx="1.5" fill="#2E1F18" />
+        <circle cx="55" cy="67" r="1.2" fill="#FFE0A3" />
+      </g>
+
+      <!-- Flocons de neige légers -->
+      <g fill="#FFFDF9" opacity="0.72">
+        <circle cx="82" cy="48" r="2.2" />
+        <circle cx="195" cy="86" r="1.6" />
+        <circle cx="330" cy="42" r="2" />
+        <circle cx="515" cy="62" r="1.8" />
+        <circle cx="660" cy="38" r="2.3" />
+        <circle cx="745" cy="94" r="1.5" />
+        <circle cx="842" cy="52" r="2" />
+        <circle cx="918" cy="112" r="1.7" />
+        <circle cx="1045" cy="48" r="2.2" />
+        <circle cx="1152" cy="92" r="1.8" />
+        <circle cx="620" cy="128" r="1.5" />
+        <circle cx="420" cy="154" r="1.4" />
+      </g>
+    </svg>
+
+    <!-- Léger dégradé pour la lisibilité du texte -->
+    <div class="chalet-header-overlay"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-cream-50/20 bg-cream-50/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+              ❄️ Les Sybelles • Savoie
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-cream-50/20 bg-cream-50/10 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
+              📅 30 janv. – 6 févr. 2027
+            </span>
+            <span id="countdown-badge" class="inline-flex items-center gap-1.5 rounded-full bg-braise-500 px-3 py-1 text-xs font-bold text-cream-50 shadow-sm">
+              🔥 Calcul...
+            </span>
+          </div>
+
+          <h1 class="font-serif text-3xl font-extrabold tracking-tight text-cream-50 sm:text-4xl lg:text-5xl">
+            Séjour à La Toussuire
+          </h1>
+
+          <p id="group-subtitle" class="text-sm text-cream-200 sm:text-base">
+            Chalet chaleureux, pistes enneigées et soirées savoyardes
+          </p>
+
+          <div id="group-badges" class="flex flex-wrap items-center gap-2 pt-1 text-xs font-medium">
+            <!-- Rempli dynamiquement -->
+          </div>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="btn-edit-group"
+            type="button"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cream-50/25 bg-cream-50/15 px-4 py-2.5 text-sm font-semibold text-cream-50 backdrop-blur-sm transition hover:bg-cream-50/25 active:scale-[0.98]"
+          >
+            👥 Participants
+          </button>
+          <button
+            id="btn-copy-whatsapp"
+            type="button"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-braise-600 px-4 py-2.5 text-sm font-semibold text-cream-50 shadow-md transition hover:bg-braise-500 active:scale-[0.98]"
+          >
+            💬 Copier le résumé WhatsApp
+          </button>
+          <button
+            id="btn-reset"
+            type="button"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-cream-50/20 bg-bois-900/35 px-4 py-2.5 text-sm font-semibold text-cream-200 transition hover:bg-bois-900/55 active:scale-[0.98]"
+          >
+            ↺ Réinitialiser
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Silhouette de montagnes discrète en bas de l'en-tête -->
+    <svg class="relative z-10 block h-5 w-full text-cream-100 sm:h-7" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+      <path d="M0,40 L0,28 L120,12 L240,26 L390,4 L530,24 L680,10 L820,28 L960,6 L1090,22 L1200,14 L1200,40 Z" opacity="0.25"></path>
+      <path d="M0,40 L0,32 L180,18 L340,34 L500,14 L670,32 L850,16 L1020,30 L1200,20 L1200,40 Z"></path>
+    </svg>
+  </header>
+
+  <!-- Navigation par onglets -->
+  <nav class="sticky top-0 z-30 border-b border-cream-300 bg-cream-50/90 backdrop-blur-md">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="custom-scrollbar flex gap-2 overflow-x-auto py-3" role="tablist" aria-label="Sections du séjour">
+        <button data-tab="activities" role="tab" aria-selected="true" class="tab-btn tab-active flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition">
+          <span>🏔️</span> Planning Activités
+        </button>
+        <button data-tab="menus" role="tab" aria-selected="false" class="tab-btn flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-bois-700 transition hover:bg-cream-200/70">
+          <span>🍲</span> Menus & Courses
+        </button>
+        <button data-tab="logistics" role="tab" aria-selected="false" class="tab-btn flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-bois-700 transition hover:bg-cream-200/70">
+          <span>🚗</span> Route & Logistique
+        </button>
+        <button data-tab="luggage" role="tab" aria-selected="false" class="tab-btn flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-bois-700 transition hover:bg-cream-200/70">
+          <span>🧳</span> Bagages & Équipement
+        </button>
+        <button data-tab="lodging" role="tab" aria-selected="false" class="tab-btn flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-bois-700 transition hover:bg-cream-200/70">
+          <span>🏡</span> Logement
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu principal -->
+  <main class="mx-auto max-w-6xl px-4 py-7 sm:px-6 lg:px-8">
+
+    <!-- ONGLET 1 : PLANNING ACTIVITÉS -->
+    <section id="tab-activities" class="tab-panel space-y-6">
+      <div class="flex flex-col gap-4 rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="font-serif text-2xl font-bold text-sapin-800">Planning des 8 jours</h2>
+          <p class="text-sm text-bois-500">Du samedi 30/01 au samedi 06/02 — cochez, éditez ou filtrez par type ou participant.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="filter-participant" class="min-h-[38px] rounded-xl border border-cream-300 bg-cream-100 px-3 py-1.5 text-xs font-semibold text-bois-700 focus:border-braise-500 focus:outline-none">
+            <!-- Rempli dynamiquement -->
+          </select>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button data-filter="all" class="activity-filter rounded-xl bg-sapin-700 px-3 py-2 text-xs font-semibold text-cream-50">Tous</button>
+            <button data-filter="Ski" class="activity-filter rounded-xl bg-cream-200/80 px-3 py-2 text-xs font-semibold text-bois-700 hover:bg-cream-200">⛷️ Ski</button>
+            <button data-filter="Balade chien" class="activity-filter rounded-xl bg-cream-200/80 px-3 py-2 text-xs font-semibold text-bois-700 hover:bg-cream-200">🐾 Balade chien</button>
+            <button data-filter="Détente" class="activity-filter rounded-xl bg-cream-200/80 px-3 py-2 text-xs font-semibold text-bois-700 hover:bg-cream-200">🔥 Détente</button>
+            <button data-filter="Gastronomie" class="activity-filter rounded-xl bg-cream-200/80 px-3 py-2 text-xs font-semibold text-bois-700 hover:bg-cream-200">🧀 Raclette/Repas</button>
+            <button data-filter="Route" class="activity-filter rounded-xl bg-cream-200/80 px-3 py-2 text-xs font-semibold text-bois-700 hover:bg-cream-200">🚗 Route</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="days-grid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- Généré en JS -->
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : MENUS & COURSES -->
+    <section id="tab-menus" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <!-- Menus de la semaine -->
+        <div class="space-y-4 lg:col-span-2">
+          <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+            <h2 class="font-serif text-2xl font-bold text-bois-800">Menus savoyards de la semaine</h2>
+            <p class="text-sm text-bois-500">Modifiez en direct les repas du chalet (petit-déjeuner, déjeuner, dîner).</p>
+          </div>
+          <div id="menus-list" class="space-y-3.5">
+            <!-- Généré en JS -->
+          </div>
+        </div>
+
+        <!-- Liste de courses collaborative -->
+        <div class="space-y-4">
+          <div class="sticky top-20 rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+            <div class="mb-2 flex items-center justify-between">
+              <h2 class="font-serif text-xl font-bold text-sapin-800">🛒 Liste de courses</h2>
+              <span id="grocery-progress-label" class="text-xs font-bold text-braise-600">0%</span>
+            </div>
+            <div class="mb-4 h-2.5 w-full overflow-hidden rounded-full bg-cream-200">
+              <div id="grocery-progress-bar" class="h-full rounded-full bg-gradient-to-r from-sapin-600 to-braise-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <form id="grocery-form" class="mb-4 space-y-2.5">
+              <input
+                id="grocery-input"
+                type="text"
+                required
+                placeholder="Ex. Reblochon fermier, pain, croquettes..."
+                class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 placeholder:text-bois-500/60 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none"
+              />
+              <div class="flex gap-2">
+                <select id="grocery-category" class="flex-1 rounded-xl border border-cream-300 bg-cream-100 px-3 py-2 text-xs font-semibold text-bois-700 focus:outline-none">
+                  <option value="Frais">🧀 Frais</option>
+                  <option value="Épicerie">🍝 Épicerie</option>
+                  <option value="Boissons">🍷 Boissons</option>
+                  <option value="Pour le chien">🐾 Pour le chien</option>
+                </select>
+                <button type="submit" class="rounded-xl bg-sapin-700 px-4 py-2 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-sapin-800">
+                  Ajouter
+                </button>
+              </div>
+            </form>
+
+            <div id="grocery-list" class="custom-scrollbar max-h-[540px] space-y-4 overflow-y-auto pr-1">
+              <!-- Généré en JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : ROUTE & LOGISTIQUE -->
+    <section id="tab-logistics" class="tab-panel hidden space-y-6">
+      <!-- Infos logement (adresse, arrivée / départ) -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <h2 class="mb-1 font-serif text-2xl font-bold text-bois-800">🏡 Chalet & Arrivée / Départ</h2>
+        <p class="mb-4 text-sm text-bois-500">Centralisez l’adresse exacte, les horaires et le mode d’accès.</p>
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-4">
+          <div class="md:col-span-2">
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Adresse du logement</label>
+            <input id="lodging-address" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Arrivée (sam. 30/01)</label>
+            <input id="lodging-checkin" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Départ (sam. 06/02)</label>
+            <input id="lodging-checkout" type="text" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Covoiturage / Trajet -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-sapin-800">🚗 Véhicules, Trajet & Covoiturage</h2>
+            <p class="text-sm text-bois-500">Départ, péages, chaînes/pneus neige et pauses régulières pour le chien.</p>
+          </div>
+          <button id="btn-add-vehicle" type="button" class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-braise-600 px-4 py-2 text-sm font-semibold text-cream-50 shadow-sm hover:bg-braise-500">
+            + Ajouter un véhicule
+          </button>
+        </div>
+        <div id="vehicles-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <!-- Généré en JS -->
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <!-- Check-list route d'hiver -->
+        <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+          <h2 class="mb-1 font-serif text-xl font-bold text-bois-800">⛓️ Check-list Route d'hiver & Chien</h2>
+          <p class="mb-4 text-xs text-bois-500">Loi Montagne, péages, pauses chien et sécurité avant la montée.</p>
+          <form id="road-form" class="mb-4 flex gap-2">
+            <input id="road-input" type="text" required placeholder="Ajouter un point de contrôle..." class="flex-1 rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2 text-sm focus:border-bois-600 focus:bg-cream-50 focus:outline-none" />
+            <button type="submit" class="rounded-xl bg-bois-700 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-bois-800">Ajouter</button>
+          </form>
+          <div id="road-checklist" class="space-y-2">
+            <!-- Généré en JS -->
+          </div>
+        </div>
+
+        <!-- Bloc-notes partagé infos pratiques -->
+        <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+          <h2 class="mb-1 font-serif text-xl font-bold text-sapin-800">📌 Bloc-notes pratique</h2>
+          <p class="mb-4 text-xs text-bois-500">Code boîte à clés, contacts, vétérinaire de garde, forfaits ski.</p>
+          <div id="station-notes" class="space-y-3">
+            <!-- Généré en JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : BAGAGES & ÉQUIPEMENT -->
+    <section id="tab-luggage" class="tab-panel hidden space-y-6">
+      <!-- Progression globale -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <div class="mb-2 flex items-center justify-between">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-bois-800">🧳 Bagages & Équipement</h2>
+            <p id="luggage-summary-text" class="text-sm text-bois-500">0 / 0 articles prêts</p>
+          </div>
+          <span id="luggage-global-pct" class="font-serif text-3xl font-extrabold text-braise-600">0%</span>
+        </div>
+        <div class="h-3 w-full overflow-hidden rounded-full bg-cream-200">
+          <div id="luggage-global-bar" class="h-full rounded-full bg-gradient-to-r from-sapin-700 via-bois-600 to-braise-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div id="luggage-category-bars" class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <!-- Généré en JS -->
+        </div>
+      </div>
+
+      <!-- Filtres par catégorie & ajout avec assignation -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <div id="luggage-tabs" class="mb-5 flex flex-wrap gap-2">
+          <!-- Généré en JS -->
+        </div>
+
+        <form id="luggage-form" class="mb-5 flex flex-col gap-2.5 sm:flex-row">
+          <input id="luggage-input" type="text" required placeholder="Ajouter un article à cette catégorie..." class="flex-1 rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          <select id="luggage-assignee" class="rounded-xl border border-cream-300 bg-cream-100 px-3 py-2.5 text-xs font-semibold text-bois-700 focus:outline-none">
+            <!-- Rempli dynamiquement -->
+          </select>
+          <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-sapin-700 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-sm hover:bg-sapin-800">
+            + Ajouter
+          </button>
+        </form>
+
+        <div id="luggage-items" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <!-- Généré en JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 5 : LOGEMENT & AIRBNB -->
+    <section id="tab-lodging" class="tab-panel hidden space-y-6">
+      <!-- Bloc principal : Lien Airbnb -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-sapin-800">🏡 Annonce Airbnb du chalet</h2>
+            <p class="text-sm text-bois-500">Collez le lien de votre réservation pour y accéder facilement en un clic.</p>
+          </div>
+          <a
+            id="btn-open-airbnb"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-braise-600 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-sm transition hover:bg-braise-500 active:scale-[0.98]"
+          >
+            Ouvrir l'annonce ↗
+          </a>
+        </div>
+        <div>
+          <label for="airbnb-url" class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Lien URL Airbnb</label>
+          <input
+            id="airbnb-url"
+            type="url"
+            placeholder="https://www.airbnb.fr/rooms/..."
+            class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 placeholder:text-bois-500/60 focus:border-braise-500 focus:bg-cream-50 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Récapitulatif éditable des informations du logement -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <h2 class="mb-1 font-serif text-xl font-bold text-bois-800">📋 Informations du logement</h2>
+        <p class="mb-4 text-sm text-bois-500">Nom, adresse complète, horaires, code d'accès et Wi-Fi sauvegardés automatiquement.</p>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Nom du chalet / appartement</label>
+            <input id="lodging-name" type="text" placeholder="Ex. Chalet Les Cimes Blanches" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Adresse complète</label>
+            <input id="lodging-tab-address" type="text" placeholder="Ex. 12 Rue des Alpages, 73300 La Toussuire" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Arrivée (check-in — sam. 30/01)</label>
+            <input id="lodging-tab-checkin" type="text" placeholder="À partir de 16h00" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Départ (check-out — sam. 06/02)</label>
+            <input id="lodging-tab-checkout" type="text" placeholder="Avant 10h00" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div class="md:col-span-2">
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Code boîte à clés / Contact hôte</label>
+            <input id="lodging-access" type="text" placeholder="Ex. Boîte à clés à gauche de la porte — Hôte : Marie (06...)" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">📶 Nom du Wi-Fi</label>
+            <input id="lodging-wifi-name" type="text" placeholder="Ex. Chalet_Toussuire_5G" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">🔑 Mot de passe Wi-Fi</label>
+            <input id="lodging-wifi-pass" type="text" placeholder="Ex. Neige2027!" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Infos pratiques & Équipements -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <h2 class="mb-1 font-serif text-xl font-bold text-sapin-800">✨ Infos pratiques & Équipements</h2>
+        <p class="mb-4 text-sm text-bois-500">Cochez ce qui est confirmé ou inclus, et ajoutez vos notes (parking, casier à skis, linge, règles chien…).</p>
+
+        <form id="lodging-amenity-form" class="mb-4 flex flex-col gap-2.5 sm:flex-row">
+          <input
+            id="lodging-amenity-input"
+            type="text"
+            required
+            placeholder="Ajouter un équipement ou une info (ex. Appareil à raclette fourni)..."
+            class="flex-1 rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 focus:border-sapin-600 focus:bg-cream-50 focus:outline-none"
+          />
+          <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-sapin-700 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-sm hover:bg-sapin-800">
+            + Ajouter
+          </button>
+        </form>
+
+        <div id="lodging-amenities-list" class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <!-- Généré en JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mx-auto mt-6 max-w-6xl px-4 pb-10 text-center text-xs text-bois-500 sm:px-6 lg:px-8">
+    <p>❄️ La Toussuire 2027 • Organisation sauvegardée automatiquement sur cet appareil • Ambiance Chalet Savoyard</p>
+  </footer>
+
+  <!-- Modale : Personnalisation des participants -->
+  <div id="group-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-bois-900/55 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-cream-300 bg-cream-50 p-6 shadow-warm-lg">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="font-serif text-xl font-bold text-bois-800">👥 Participants du séjour</h3>
+        <button id="close-group-modal" type="button" class="rounded-lg p-1.5 text-bois-500 hover:bg-cream-200 hover:text-bois-800">✕</button>
+      </div>
+      <form id="group-form" class="space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-bois-600">Adulte 1</label>
+          <input name="adult1" type="text" required class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-bois-600">Adulte 2</label>
+          <input name="adult2" type="text" required class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-bois-600">Adulte 3</label>
+          <input name="adult3" type="text" required class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-bois-600">Adulte 4</label>
+          <input name="adult4" type="text" required class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-bois-600">Nom du chien 🐾</label>
+          <input name="dog" type="text" required class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+        </div>
+        <div class="mt-5 flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-group-modal" class="rounded-xl border border-cream-300 px-4 py-2 text-sm font-semibold text-bois-700 hover:bg-cream-200/70">Annuler</button>
+          <button type="submit" class="rounded-xl bg-sapin-700 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-sapin-800">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale : Ajout / Modification d'activité -->
+  <div id="activity-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-bois-900/55 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl border border-cream-300 bg-cream-50 p-6 shadow-warm-lg">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 id="activity-modal-title" class="font-serif text-xl font-bold text-bois-800">Activité</h3>
+        <button id="close-activity-modal" type="button" class="rounded-lg p-1.5 text-bois-500 hover:bg-cream-200 hover:text-bois-800">✕</button>
+      </div>
+      <form id="activity-form" class="space-y-3">
+        <input type="hidden" id="act-day-index" />
+        <input type="hidden" id="act-id" />
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-bois-600">Créneau</label>
+          <select id="act-slot" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:outline-none">
+            <option value="Matin">☀️ Matin</option>
+            <option value="Après-midi">⛅ Après-midi</option>
+            <option value="Soirée">🌙 Soirée</option>
+          </select>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-bois-600">Titre de l'activité</label>
+          <input id="act-title" type="text" required placeholder="Ex. Balade raquettes avec le chien" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:bg-cream-50 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-bois-600">Type</label>
+            <select id="act-tag" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:outline-none">
+              <option value="Ski">⛷️ Ski</option>
+              <option value="Balade chien">🐾 Balade chien</option>
+              <option value="Détente">🔥 Détente</option>
+              <option value="Gastronomie">🧀 Gastronomie</option>
+              <option value="Route">🚗 Route</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-bois-600">Participant(s)</label>
+            <select id="act-who" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-sm focus:border-braise-500 focus:outline-none">
+              <!-- Rempli dynamiquement -->
+            </select>
+          </div>
+        </div>
+        <div class="mt-5 flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-activity-modal" class="rounded-xl border border-cream-300 px-4 py-2 text-sm font-semibold text-bois-700 hover:bg-cream-200/70">Annuler</button>
+          <button type="submit" class="rounded-xl bg-braise-600 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-braise-500">Valider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale : Confirmation réinitialisation -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-bois-900/55 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-cream-300 bg-cream-50 p-6 shadow-warm-lg">
+      <h3 class="font-serif text-xl font-bold text-bois-800">Réinitialiser le séjour ?</h3>
+      <p class="mt-2 text-sm text-bois-600">Toutes vos modifications locales (planning, menus, courses, bagages, infos chalet, prénoms) seront remplacées par les valeurs par défaut.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancel-reset-modal" type="button" class="rounded-xl border border-cream-300 px-4 py-2 text-sm font-semibold text-bois-700 hover:bg-cream-200/70">Annuler</button>
+        <button id="confirm-reset-modal" type="button" class="rounded-xl bg-braise-700 px-4 py-2 text-sm font-semibold text-cream-50 hover:bg-braise-800">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'toussuire_2027_chalet_v2';
+
+      const DAYS_META = [
+        { date: '2027-01-30', label: 'Samedi 30 janv.' },
+        { date: '2027-01-31', label: 'Dimanche 31 janv.' },
+        { date: '2027-02-01', label: 'Lundi 1er févr.' },
+        { date: '2027-02-02', label: 'Mardi 2 févr.' },
+        { date: '2027-02-03', label: 'Mercredi 3 févr.' },
+        { date: '2027-02-04', label: 'Jeudi 4 févr.' },
+        { date: '2027-02-05', label: 'Vendredi 5 févr.' },
+        { date: '2027-02-06', label: 'Samedi 6 févr.' },
+      ];
+
+      const LUGGAGE_CATEGORIES = [
+        { key: 'ski', label: '⛷️ Ski / Neige' },
+        { key: 'chalet', label: '🧶 Vêtements chalet' },
+        { key: 'pharma', label: '🩺 Trousse pharmacie' },
+        { key: 'dog', label: '🐾 Équipement Chien' },
+        { key: 'docs', label: '📄 Documents / Logistique' },
+      ];
+
+      function createDefaultState() {
+        return {
+          group: {
+            adult1: 'Adulte 1',
+            adult2: 'Adulte 2',
+            adult3: 'Adulte 3',
+            adult4: 'Adulte 4',
+            dog: 'Chien',
+          },
+          lodging: {
+            name: 'Chalet à La Toussuire',
+            airbnbUrl: '',
+            address: 'La Toussuire (73300) — Adresse exacte à compléter',
+            checkin: 'À partir de 16h00',
+            checkout: 'Avant 10h00',
+            access: 'À noter dès réception des instructions',
+            wifiName: '',
+            wifiPass: '',
+            amenities: [
+              { id: 'am1', label: 'Place de parking', note: 'À vérifier (extérieur ou couvert)', checked: false },
+              { id: 'am2', label: 'Casier à skis', note: 'Local chauffé ou balcon', checked: false },
+              { id: 'am3', label: 'Linge de lit & serviettes', note: 'Inclus ou à apporter', checked: false },
+              { id: 'am4', label: 'Chien accepté & règles', note: 'Vérifier canapé/chambres et caution', checked: false },
+            ],
+          },
+          days: [
+            {
+              activities: [
+                { id: 'a1', slot: 'Matin', title: 'Trajet vers La Toussuire & pauses chien', tag: 'Route', who: 'all', done: false },
+                { id: 'a2', slot: 'Après-midi', title: 'Récupération des clés, courses & retrait skis', tag: 'Balade chien', who: 'all', done: false },
+                { id: 'a3', slot: 'Soirée', title: 'Apéro de bienvenue & raclette au chalet', tag: 'Gastronomie', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Pain frais, confiture, café/thé',
+                lunch: 'Sandwichs route / croque-monsieur',
+                dinner: 'Raclette savoyarde & charcuterie',
+              },
+            },
+            {
+              activities: [
+                { id: 'a4', slot: 'Matin', title: 'Ouverture du domaine Les Sybelles', tag: 'Ski', who: 'all', done: false },
+                { id: 'a5', slot: 'Après-midi', title: 'Balade enneigée panorama Bellard', tag: 'Balade chien', who: 'all', done: false },
+                { id: 'a6', slot: 'Soirée', title: 'Fondue savoyarde & jeux de société', tag: 'Gastronomie', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Brioche, jus d’orange, fruits',
+                lunch: 'Pique-nique balcon / soupe maison',
+                dinner: 'Fondue savoyarde & salade verte',
+              },
+            },
+            {
+              activities: [
+                { id: 'a7', slot: 'Matin', title: 'Ski vers Le Corbier', tag: 'Ski', who: 'all', done: false },
+                { id: 'a8', slot: 'Après-midi', title: 'Pause chocolat chaud en terrasse & sieste chien', tag: 'Détente', who: 'all', done: false },
+                { id: 'a9', slot: 'Soirée', title: 'Soirée film au chaud au chalet', tag: 'Détente', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Porridge chaud, miel, noix',
+                lunch: 'Restes / assiette froide',
+                dinner: 'Croziflette maison',
+              },
+            },
+            {
+              activities: [
+                { id: 'a10', slot: 'Matin', title: 'Descentes rouges & piste des Loups', tag: 'Ski', who: 'all', done: false },
+                { id: 'a11', slot: 'Après-midi', title: 'Rando raquettes / sentier forestier', tag: 'Balade chien', who: 'all', done: false },
+                { id: 'a12', slot: 'Soirée', title: 'Diots de Savoie & polenta crémeuse', tag: 'Gastronomie', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Tartines beurre/miel, œufs brouillés',
+                lunch: 'Frites maison & salade',
+                dinner: 'Diots de Savoie & polenta crémeuse',
+              },
+            },
+            {
+              activities: [
+                { id: 'a13', slot: 'Matin', title: 'Session ski tranquille', tag: 'Ski', who: 'all', done: false },
+                { id: 'a14', slot: 'Après-midi', title: 'Balade village & produits locaux', tag: 'Balade chien', who: 'all', done: false },
+                { id: 'a15', slot: 'Soirée', title: 'Soupe maison & lecture au coin du poêle', tag: 'Détente', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Pancakes ou croissants',
+                lunch: 'Quiche lorraine & crudités',
+                dinner: 'Soupe de légumes maison & tartiflette',
+              },
+            },
+            {
+              activities: [
+                { id: 'a16', slot: 'Matin', title: 'Grande boucle vers Saint-Sorlin-d’Arves', tag: 'Ski', who: 'all', done: false },
+                { id: 'a17', slot: 'Après-midi', title: 'Jeux dans la neige avec le chien', tag: 'Balade chien', who: 'all', done: false },
+                { id: 'a18', slot: 'Soirée', title: 'Apéro dinatoire & quiz montagne', tag: 'Gastronomie', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Granola, yaourt, fruits secs',
+                lunch: 'Pâtes au pesto / tomates',
+                dinner: 'Gratin de ravioles & charcuterie',
+              },
+            },
+            {
+              activities: [
+                { id: 'a19', slot: 'Matin', title: 'Dernière matinée ski & photos au sommet', tag: 'Ski', who: 'all', done: false },
+                { id: 'a20', slot: 'Après-midi', title: 'Rangement chalet & valises', tag: 'Détente', who: 'all', done: false },
+                { id: 'a21', slot: 'Soirée', title: 'Dernier dîner convivial', tag: 'Gastronomie', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Fin des pains & viennoiseries',
+                lunch: 'Wraps / restes du frigo',
+                dinner: 'Poulet rôti & pommes de terre grenaille',
+              },
+            },
+            {
+              activities: [
+                { id: 'a22', slot: 'Matin', title: 'État des lieux & départ de La Toussuire', tag: 'Route', who: 'all', done: false },
+                { id: 'a23', slot: 'Après-midi', title: 'Retour maison avec pauses chien', tag: 'Route', who: 'all', done: false },
+                { id: 'a24', slot: 'Soirée', title: 'Tri des photos souvenirs', tag: 'Détente', who: 'all', done: false },
+              ],
+              menu: {
+                breakfast: 'Café express & biscuits',
+                lunch: 'Pique-nique sur l’aire d’autoroute',
+                dinner: 'À la maison',
+              },
+            },
+          ],
+          groceries: [
+            { id: 'g1', name: 'Reblochon fermier / Fromage à raclette (1,2 kg)', category: 'Frais', done: false },
+            { id: 'g2', name: 'Assortiment charcuterie savoyarde', category: 'Frais', done: false },
+            { id: 'g3', name: 'Œufs, beurre, lait, crème fraîche', category: 'Frais', done: false },
+            { id: 'g4', name: 'Crozets, pâtes, riz, polenta', category: 'Épicerie', done: false },
+            { id: 'g5', name: 'Pommes de terre, oignons, ail, légumes soupe', category: 'Épicerie', done: false },
+            { id: 'g6', name: 'Vin blanc de Savoie (Apremont), bières, jus', category: 'Boissons', done: false },
+            { id: 'g7', name: 'Café, thé, chocolat chaud', category: 'Boissons', done: false },
+            { id: 'g8', name: 'Croquettes + friandises + sacs déjections', category: 'Pour le chien', done: false },
+          ],
+          vehicles: [
+            {
+              id: 'v1',
+              name: 'Voiture 1 (Principale)',
+              driver: 'Adulte 1',
+              seats: '4 places + coffre chien',
+              departure: '07h00 — Point de départ convenu',
+              tolls: 'Péages A40/A43 (~55€ estimés A/R)',
+              notes: 'Pneus neige OK • Grille/harnais + glacière',
+            },
+            {
+              id: 'v2',
+              name: 'Voiture 2 (Bagages / Skis)',
+              driver: 'Adulte 3',
+              seats: '4 places',
+              departure: '07h15 — À confirmer',
+              tolls: 'À partager en 4',
+              notes: 'Chaînes dans le coffre + housses skis',
+            },
+          ],
+          roadChecklist: [
+            { id: 'r1', text: 'Pneus hiver / 4 saisons (3PMSF) ou chaînes adaptées (Loi Montagne)', done: false },
+            { id: 'r2', text: 'Eau potable + gamelle de voyage pour le chien', done: false },
+            { id: 'r3', text: 'Pauses régulières prévues toutes les 2h (chien)', done: false },
+            { id: 'r4', text: 'Documents : carte grise, assurance, permis, carnet de santé chien', done: false },
+            { id: 'r5', text: 'Grattoir, lampe frontale, couverture chaude, gants', done: false },
+          ],
+          stationNotes: [
+            { id: 'n1', label: 'Code boîte à clés', value: 'À noter ici dès réception des instructions' },
+            { id: 'n2', label: 'Contacts propriétaire / agence', value: 'Nom + numéro de téléphone' },
+            { id: 'n3', label: 'Vétérinaire de garde (Maurienne)', value: 'Cabinet Saint-Jean-de-Maurienne — vérifier horaires' },
+            { id: 'n4', label: 'Forfaits Les Sybelles & location skis', value: 'Réservation en ligne recommandée avant le départ' },
+          ],
+          luggage: {
+            ski: [
+              { id: 's1', text: 'Veste & pantalon de ski', assignee: 'all', done: false },
+              { id: 's2', text: 'Sous-vêtements thermiques (x3)', assignee: 'all', done: false },
+              { id: 's3', text: 'Gants/moufles + bonnet + tour de cou', assignee: 'all', done: false },
+              { id: 's4', text: 'Masque ski & lunettes de soleil', assignee: 'all', done: false },
+              { id: 's5', text: 'Chaussettes de ski (x4)', assignee: 'all', done: false },
+            ],
+            chalet: [
+              { id: 'c1', text: 'Pulls chauds / polaires douillettes', assignee: 'all', done: false },
+              { id: 'c2', text: 'Chaussons / grosses chaussettes', assignee: 'all', done: false },
+              { id: 'c3', text: 'Après-skis chauds & imperméables', assignee: 'all', done: false },
+              { id: 'c4', text: 'Pyjamas & tenues confortables', assignee: 'all', done: false },
+            ],
+            pharma: [
+              { id: 'p1', text: 'Crème solaire indice 50+ & stick lèvres', assignee: 'common', done: false },
+              { id: 'p2', text: 'Pansements ampoules & désinfectant', assignee: 'common', done: false },
+              { id: 'p3', text: 'Antidouleurs & médicaments personnels', assignee: 'common', done: false },
+              { id: 'p4', text: 'Arnica / gel chauffant pour courbatures', assignee: 'common', done: false },
+            ],
+            dog: [
+              { id: 'd1', text: 'Harnais + laisse solide + longe', assignee: 'dog', done: false },
+              { id: 'd2', text: 'Carnet de santé / passeport + coordonnées véto', assignee: 'dog', done: false },
+              { id: 'd3', text: 'Gamelles eau & croquettes (ration semaine + marge)', assignee: 'dog', done: false },
+              { id: 'd4', text: 'Serviette microfibre pour pattes & poils', assignee: 'dog', done: false },
+              { id: 'd5', text: 'Manteau chien + baume protecteur coussinets', assignee: 'dog', done: false },
+              { id: 'd6', text: 'Panier / plaid rassurant du chien', assignee: 'dog', done: false },
+            ],
+            docs: [
+              { id: 'o1', text: 'Cartes d’identité / permis / carte grise', assignee: 'all', done: false },
+              { id: 'o2', text: 'Confirmation réservation chalet & forfaits', assignee: 'adult1', done: false },
+              { id: 'o3', text: 'Chargeurs, multiprise & batterie externe', assignee: 'common', done: false },
+              { id: 'o4', text: 'Jeux de société, cartes & enceinte portable', assignee: 'common', done: false },
+            ],
+          },
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const base = createDefaultState();
+          return {
+            ...base,
+            ...parsed,
+            group: { ...base.group, ...(parsed.group || {}) },
+            lodging: {
+              ...base.lodging,
+              ...(parsed.lodging || {}),
+              amenities: Array.isArray(parsed.lodging?.amenities) ? parsed.lodging.amenities : base.lodging.amenities,
+            },
+            luggage: { ...base.luggage, ...(parsed.luggage || {}) },
+          };
+        } catch (err) {
+          console.error('Erreur lecture localStorage:', err);
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let activeTab = 'activities';
+      let activityFilter = 'all';
+      let participantFilter = 'all';
+      let luggageCat = 'ski';
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Impossible de sauvegarder localement', 'error');
+        }
+      }
+
+      function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const icon = document.getElementById('toast-icon');
+        const msg = document.getElementById('toast-message');
+        icon.textContent = type === 'error' ? '⚠️' : '🔥';
+        msg.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateCountdown() {
+        const badge = document.getElementById('countdown-badge');
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const start = new Date(2027, 0, 30);
+        const end = new Date(2027, 1, 6);
+        const diffDays = Math.ceil((start - todayMidnight) / (1000 * 60 * 60 * 24));
+
+        if (diffDays > 0) {
+          badge.textContent = `⏳ J-${diffDays}`;
+        } else if (todayMidnight <= end) {
+          badge.textContent = '⛷️ Séjour en cours !';
+        } else {
+          badge.textContent = '🏔️ Séjour terminé';
+        }
+      }
+
+      function getWhoLabel(who) {
+        if (!who || who === 'all') return 'Tous';
+        if (who === 'common') return 'Commun';
+        if (who === 'dog') return `🐾 ${state.group.dog}`;
+        return state.group[who] || who;
+      }
+
+      function populateWhoSelects() {
+        const optionsHtml = `
+          <option value="all">👥 Tout le groupe</option>
+          <option value="adult1">${escapeHtml(state.group.adult1)}</option>
+          <option value="adult2">${escapeHtml(state.group.adult2)}</option>
+          <option value="adult3">${escapeHtml(state.group.adult3)}</option>
+          <option value="adult4">${escapeHtml(state.group.adult4)}</option>
+          <option value="dog">🐾 ${escapeHtml(state.group.dog)}</option>
+        `;
+        const filterSel = document.getElementById('filter-participant');
+        const prevFilter = filterSel.value || 'all';
+        filterSel.innerHTML = `<option value="all">👥 Tous les participants</option>` + `
+          <option value="adult1">${escapeHtml(state.group.adult1)}</option>
+          <option value="adult2">${escapeHtml(state.group.adult2)}</option>
+          <option value="adult3">${escapeHtml(state.group.adult3)}</option>
+          <option value="adult4">${escapeHtml(state.group.adult4)}</option>
+          <option value="dog">🐾 ${escapeHtml(state.group.dog)}</option>
+        `;
+        filterSel.value = prevFilter;
+
+        document.getElementById('act-who').innerHTML = optionsHtml;
+
+        const assignSel = document.getElementById('luggage-assignee');
+        const prevAssign = assignSel.value || 'all';
+        assignSel.innerHTML = `
+          <option value="all">Chacun / Tous</option>
+          <option value="common">Commun</option>
+          <option value="adult1">${escapeHtml(state.group.adult1)}</option>
+          <option value="adult2">${escapeHtml(state.group.adult2)}</option>
+          <option value="adult3">${escapeHtml(state.group.adult3)}</option>
+          <option value="adult4">${escapeHtml(state.group.adult4)}</option>
+          <option value="dog">🐾 ${escapeHtml(state.group.dog)}</option>
+        `;
+        assignSel.value = prevAssign;
+      }
+
+      function renderHeaderGroup() {
+        const { adult1, adult2, adult3, adult4, dog } = state.group;
+        document.getElementById('group-subtitle').textContent =
+          `${adult1}, ${adult2}, ${adult3}, ${adult4} & ${dog} — Chalet chaleureux & pistes enneigées`;
+
+        const badges = document.getElementById('group-badges');
+        badges.innerHTML = `
+          <span class="rounded-lg border border-cream-50/15 bg-cream-50/15 px-2.5 py-1">👥 4 adultes</span>
+          <span class="rounded-lg border border-braise-200/30 bg-braise-500/35 px-2.5 py-1">🐾 1 chien (${escapeHtml(dog)})</span>
+          <span class="rounded-lg bg-cream-50/10 px-2.5 py-1">${escapeHtml(adult1)}</span>
+          <span class="rounded-lg bg-cream-50/10 px-2.5 py-1">${escapeHtml(adult2)}</span>
+          <span class="rounded-lg bg-cream-50/10 px-2.5 py-1">${escapeHtml(adult3)}</span>
+          <span class="rounded-lg bg-cream-50/10 px-2.5 py-1">${escapeHtml(adult4)}</span>
+        `;
+      }
+
+      function tagBadgeClass(tag) {
+        switch (tag) {
+          case 'Ski': return 'bg-sapin-100 text-sapin-800';
+          case 'Balade chien': return 'bg-braise-100 text-braise-800';
+          case 'Détente': return 'bg-bois-100 text-bois-700';
+          case 'Gastronomie': return 'bg-amber-100 text-amber-900';
+          case 'Route': return 'bg-stone-200 text-stone-800';
+          default: return 'bg-cream-200 text-bois-700';
+        }
+      }
+
+      function renderActivities() {
+        const grid = document.getElementById('days-grid');
+        grid.innerHTML = state.days.map((day, dayIdx) => {
+          const meta = DAYS_META[dayIdx];
+          const filtered = day.activities.filter(a => {
+            const matchTag = activityFilter === 'all' || a.tag === activityFilter;
+            const matchWho = participantFilter === 'all' || a.who === 'all' || a.who === participantFilter;
+            return matchTag && matchWho;
+          });
+          const doneCount = day.activities.filter(a => a.done).length;
+
+          return `
+            <article class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm-sm transition hover:border-bois-200 hover:shadow-warm">
+              <div class="mb-3 flex items-center justify-between border-b border-cream-200 pb-3">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-sapin-800">${meta.label}</h3>
+                  <p class="text-xs text-bois-500">${doneCount}/${day.activities.length} validée(s)</p>
+                </div>
+                <button
+                  type="button"
+                  data-add-activity="${dayIdx}"
+                  class="rounded-xl bg-braise-50 px-3 py-1.5 text-xs font-semibold text-braise-700 transition hover:bg-braise-100"
+                >
+                  + Activité
+                </button>
+              </div>
+
+              <div class="space-y-2.5">
+                ${filtered.length === 0
+                  ? `<p class="py-4 text-center text-xs italic text-bois-500/70">Aucune activité pour ce filtre.</p>`
+                  : filtered.map(act => `
+                    <div class="flex items-start justify-between gap-2 rounded-xl border border-cream-200 bg-cream-100/70 p-3">
+                      <label class="flex flex-1 cursor-pointer items-start gap-2.5">
+                        <input
+                          type="checkbox"
+                          ${act.done ? 'checked' : ''}
+                          data-toggle-act="${dayIdx}:${act.id}"
+                          class="mt-0.5 h-4 w-4 rounded accent-sapin-700"
+                        />
+                        <div class="min-w-0 flex-1">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-bois-500">${escapeHtml(act.slot)}</span>
+                            <span class="rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${tagBadgeClass(act.tag)}">${escapeHtml(act.tag)}</span>
+                            ${act.who && act.who !== 'all' ? `<span class="rounded-md bg-cream-200 px-1.5 py-0.5 text-[10px] font-semibold text-bois-700">${escapeHtml(getWhoLabel(act.who))}</span>` : ''}
+                          </div>
+                          <p class="mt-0.5 text-sm font-medium ${act.done ? 'text-bois-500/60 line-through' : 'text-bois-800'}">${escapeHtml(act.title)}</p>
+                        </div>
+                      </label>
+                      <div class="flex shrink-0 items-center gap-1">
+                        <button type="button" data-edit-act="${dayIdx}:${act.id}" class="rounded-lg p-1.5 text-xs text-bois-500 hover:bg-cream-50 hover:text-sapin-700" title="Modifier">✏️</button>
+                        <button type="button" data-del-act="${dayIdx}:${act.id}" class="rounded-lg p-1.5 text-xs text-bois-500 hover:bg-cream-50 hover:text-braise-700" title="Supprimer">🗑️</button>
+                      </div>
+                    </div>
+                  `).join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderMenus() {
+        const container = document.getElementById('menus-list');
+        container.innerHTML = state.days.map((day, idx) => {
+          const meta = DAYS_META[idx];
+          return `
+            <div class="rounded-2xl border border-cream-300 bg-cream-50 p-4 shadow-warm-sm">
+              <h3 class="mb-3 font-serif text-base font-bold text-bois-800">${meta.label}</h3>
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div>
+                  <label class="mb-1 block text-[11px] font-semibold text-bois-500">☀️ Petit-déjeuner</label>
+                  <input
+                    type="text"
+                    value="${escapeHtml(day.menu.breakfast)}"
+                    data-menu="${idx}:breakfast"
+                    class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs text-bois-800 focus:border-braise-500 focus:bg-cream-50 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1 block text-[11px] font-semibold text-bois-500">🥪 Déjeuner</label>
+                  <input
+                    type="text"
+                    value="${escapeHtml(day.menu.lunch)}"
+                    data-menu="${idx}:lunch"
+                    class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs text-bois-800 focus:border-braise-500 focus:bg-cream-50 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1 block text-[11px] font-semibold text-braise-700">🍲 Dîner savoyard</label>
+                  <input
+                    type="text"
+                    value="${escapeHtml(day.menu.dinner)}"
+                    data-menu="${idx}:dinner"
+                    class="w-full rounded-xl border border-braise-200 bg-braise-50/70 px-3 py-2 text-xs font-semibold text-bois-900 focus:border-braise-600 focus:bg-cream-50 focus:outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderGroceries() {
+        const list = document.getElementById('grocery-list');
+        const total = state.groceries.length;
+        const done = state.groceries.filter(g => g.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        document.getElementById('grocery-progress-label').textContent = `${done}/${total} (${pct}%)`;
+        document.getElementById('grocery-progress-bar').style.width = `${pct}%`;
+
+        const categories = ['Frais', 'Épicerie', 'Boissons', 'Pour le chien'];
+        list.innerHTML = categories.map(cat => {
+          const items = state.groceries.filter(g => g.category === cat);
+          if (items.length === 0) return '';
+          return `
+            <div>
+              <h4 class="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-bois-500">${escapeHtml(cat)}</h4>
+              <div class="space-y-1.5">
+                ${items.map(item => `
+                  <div class="flex items-center justify-between gap-2 rounded-xl border border-cream-200 bg-cream-100/70 px-3 py-2">
+                    <label class="flex flex-1 cursor-pointer items-center gap-2 text-xs">
+                      <input type="checkbox" ${item.done ? 'checked' : ''} data-toggle-grocery="${item.id}" class="h-4 w-4 rounded accent-sapin-700" />
+                      <span class="${item.done ? 'text-bois-500/60 line-through' : 'font-medium text-bois-800'}">${escapeHtml(item.name)}</span>
+                    </label>
+                    <button type="button" data-del-grocery="${item.id}" class="text-xs text-bois-500 hover:text-braise-700">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderLogistics() {
+        document.getElementById('lodging-address').value = state.lodging.address || '';
+        document.getElementById('lodging-checkin').value = state.lodging.checkin || '';
+        document.getElementById('lodging-checkout').value = state.lodging.checkout || '';
+        document.getElementById('station-notes').innerHTML = state.stationNotes.map((n, idx) => `
+          <div class="rounded-xl border border-cream-200 bg-sapin-50/70 p-3">
+            <div class="mb-1 text-xs font-bold text-sapin-800">${escapeHtml(n.label)}</div>
+            <input type="text" value="${escapeHtml(n.value)}" data-note="${idx}" class="w-full rounded-lg border border-cream-300 bg-cream-50 px-3 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none" />
+          </div>
+        `).join('');
+      }
+
+      function updateAirbnbButtonState() {
+        const btn = document.getElementById('btn-open-airbnb');
+        const url = (state.lodging.airbnbUrl || '').trim();
+        if (url && /^https?:\/\//i.test(url)) {
+          btn.href = url;
+          btn.classList.remove('opacity-60', 'pointer-events-none');
+        } else {
+          btn.href = '#';
+          btn.classList.add('opacity-60');
+        }
+      }
+
+      function renderLodging() {
+        document.getElementById('airbnb-url').value = state.lodging.airbnbUrl || '';
+        document.getElementById('lodging-name').value = state.lodging.name || '';
+        document.getElementById('lodging-tab-address').value = state.lodging.address || '';
+        document.getElementById('lodging-tab-checkin').value = state.lodging.checkin || '';
+        document.getElementById('lodging-tab-checkout').value = state.lodging.checkout || '';
+        document.getElementById('lodging-access').value = state.lodging.access || '';
+        document.getElementById('lodging-wifi-name').value = state.lodging.wifiName || '';
+        document.getElementById('lodging-wifi-pass').value = state.lodging.wifiPass || '';
+        updateAirbnbButtonState();
+
+        const list = document.getElementById('lodging-amenities-list');
+        const amenities = state.lodging.amenities || [];
+        list.innerHTML = amenities.length === 0
+          ? `<p class="col-span-full py-4 text-center text-sm text-bois-500">Aucun équipement ajouté.</p>`
+          : amenities.map((item, idx) => `
+            <div class="space-y-2 rounded-xl border border-cream-200 bg-cream-100/70 p-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-semibold">
+                  <input type="checkbox" ${item.checked ? 'checked' : ''} data-toggle-amenity="${item.id}" class="h-4 w-4 rounded accent-sapin-700" />
+                  <span class="${item.checked ? 'text-sapin-800' : 'text-bois-800'}">${escapeHtml(item.label)}</span>
+                </label>
+                <button type="button" data-del-amenity="${item.id}" class="text-xs text-bois-500 hover:text-braise-700">✕</button>
+              </div>
+              <input
+                type="text"
+                value="${escapeHtml(item.note || '')}"
+                data-amenity-note="${idx}"
+                placeholder="Ajouter une note..."
+                class="w-full rounded-lg border border-cream-300 bg-cream-50 px-3 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none"
+              />
+            </div>
+          `).join('');
+      }
+
+      function renderLuggage() {
+        let totalAll = 0;
+        let doneAll = 0;
+
+        const barsHtml = LUGGAGE_CATEGORIES.map(cat => {
+          const items = state.luggage[cat.key] || [];
+          const done = items.filter(i => i.done).length;
+          totalAll += items.length;
+          doneAll += done;
+          const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+          return `
+            <div class="rounded-xl border border-cream-200 bg-cream-100/70 p-2.5">
+              <div class="mb-1 flex items-center justify-between text-[11px] font-semibold">
+                <span class="truncate text-bois-700">${escapeHtml(cat.label)}</span>
+                <span class="text-braise-700">${pct}%</span>
+              </div>
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-cream-300">
+                <div class="h-full rounded-full bg-sapin-700" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('luggage-category-bars').innerHTML = barsHtml;
+        const globalPct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+        document.getElementById('luggage-global-pct').textContent = `${globalPct}%`;
+        document.getElementById('luggage-global-bar').style.width = `${globalPct}%`;
+        document.getElementById('luggage-summary-text').textContent = `${doneAll} / ${totalAll} articles prêts`;
+
+        const tabsEl = document.getElementById('luggage-tabs');
+        tabsEl.innerHTML = LUGGAGE_CATEGORIES.map(cat => {
+          const isActive = luggageCat === cat.key;
+          return `
+            <button
+              type="button"
+              data-luggage-cat="${cat.key}"
+              class="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                isActive ? 'bg-sapin-700 text-cream-50 shadow-sm' : 'bg-cream-200/70 text-bois-700 hover:bg-cream-200'
+              }"
+            >
+              ${escapeHtml(cat.label)}
+            </button>
+          `;
+        }).join('');
+
+        const currentItems = state.luggage[luggageCat] || [];
+        const itemsEl = document.getElementById('luggage-items');
+        itemsEl.innerHTML = currentItems.length === 0
+          ? `<p class="col-span-full py-6 text-center text-sm text-bois-500">Aucun article pour cette catégorie.</p>`
+          : currentItems.map(item => `
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-cream-200 bg-cream-100/70 px-3.5 py-2.5">
+              <label class="flex flex-1 cursor-pointer items-center gap-2.5 text-sm">
+                <input type="checkbox" ${item.done ? 'checked' : ''} data-toggle-luggage="${item.id}" class="h-4 w-4 rounded accent-sapin-700" />
+                <div class="min-w-0 flex-1">
+                  <span class="${item.done ? 'text-bois-500/60 line-through' : 'font-medium text-bois-800'}">${escapeHtml(item.text)}</span>
+                  <span class="ml-1.5 inline-block rounded-md bg-cream-200 px-1.5 py-0.5 text-[10px] font-semibold text-bois-700">${escapeHtml(getWhoLabel(item.assignee))}</span>
+                </div>
+              </label>
+              <button type="button" data-del-luggage="${item.id}" class="text-xs text-bois-500 hover:text-braise-700">✕</button>
+            </div>
+          `).join('');
+      }
+
+      function renderAll() {
+        updateCountdown();
+        populateWhoSelects();
+        renderHeaderGroup();
+        renderActivities();
+        renderMenus();
+        renderGroceries();
+        renderLogistics();
+        renderLodging();
+        renderLuggage();
+      }
+
+      // Navigation onglets
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const active = b.dataset.tab === activeTab;
+            b.classList.toggle('tab-active', active);
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('text-bois-700', !active);
+          });
+          document.querySelectorAll('.tab-panel').forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${activeTab}`);
+          });
+        });
+      });
+
+      // Filtres activités
+      document.querySelectorAll('.activity-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activityFilter = btn.dataset.filter;
+          document.querySelectorAll('.activity-filter').forEach(b => {
+            const active = b.dataset.filter === activityFilter;
+            b.className = active
+              ? 'activity-filter rounded-xl bg-sapin-700 px-3 py-2 text-xs font-semibold text-cream-50'
+              : 'activity-filter rounded-xl bg-cream-200/80 px-3 py-2 text-xs font-semibold text-bois-700 hover:bg-cream-200';
+          });
+          renderActivities();
+        });
+      });
+      document.getElementById('filter-participant').addEventListener('change', e => {
+        participantFilter = e.target.value;
+        renderActivities();
+      });
+
+      // Modale Participants
+      const groupModal = document.getElementById('group-modal');
+      document.getElementById('btn-edit-group').addEventListener('click', () => {
+        const form = document.getElementById('group-form');
+        form.adult1.value = state.group.adult1;
+        form.adult2.value = state.group.adult2;
+        form.adult3.value = state.group.adult3;
+        form.adult4.value = state.group.adult4;
+        form.dog.value = state.group.dog;
+        groupModal.classList.remove('hidden');
+        groupModal.classList.add('flex');
+      });
+      ['close-group-modal', 'cancel-group-modal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          groupModal.classList.add('hidden');
+          groupModal.classList.remove('flex');
+        });
+      });
+      document.getElementById('group-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.group = {
+          adult1: fd.get('adult1').trim() || 'Adulte 1',
+          adult2: fd.get('adult2').trim() || 'Adulte 2',
+          adult3: fd.get('adult3').trim() || 'Adulte 3',
+          adult4: fd.get('adult4').trim() || 'Adulte 4',
+          dog: fd.get('dog').trim() || 'Chien',
+        };
+        saveState();
+        populateWhoSelects();
+        renderHeaderGroup();
+        renderActivities();
+        renderLuggage();
+        groupModal.classList.add('hidden');
+        groupModal.classList.remove('flex');
+        showToast('Participants mis à jour');
+      });
+
+      // Modale Activité
+      const actModal = document.getElementById('activity-modal');
+      function openActivityModal(dayIdx, act = null) {
+        document.getElementById('act-day-index').value = String(dayIdx);
+        document.getElementById('act-id').value = act ? act.id : '';
+        document.getElementById('act-slot').value = act ? act.slot : 'Matin';
+        document.getElementById('act-title').value = act ? act.title : '';
+        document.getElementById('act-tag').value = act ? act.tag : 'Ski';
+        document.getElementById('act-who').value = act ? (act.who || 'all') : 'all';
+        document.getElementById('activity-modal-title').textContent = act ? 'Modifier l’activité' : `Ajouter — ${DAYS_META[dayIdx].label}`;
+        actModal.classList.remove('hidden');
+        actModal.classList.add('flex');
+      }
+      ['close-activity-modal', 'cancel-activity-modal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => {
+          actModal.classList.add('hidden');
+          actModal.classList.remove('flex');
+        });
+      });
+      document.getElementById('activity-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const dayIdx = Number(document.getElementById('act-day-index').value);
+        const actId = document.getElementById('act-id').value;
+        const slot = document.getElementById('act-slot').value;
+        const title = document.getElementById('act-title').value.trim();
+        const tag = document.getElementById('act-tag').value;
+        const who = document.getElementById('act-who').value;
+        if (!title) return;
+
+        const dayActs = state.days[dayIdx].activities;
+        if (actId) {
+          const target = dayActs.find(a => a.id === actId);
+          if (target) {
+            target.slot = slot;
+            target.title = title;
+            target.tag = tag;
+            target.who = who;
+          }
+        } else {
+          dayActs.push({ id: `a_${Date.now()}`, slot, title, tag, who, done: false });
+        }
+        saveState();
+        renderActivities();
+        actModal.classList.add('hidden');
+        actModal.classList.remove('flex');
+        showToast('Planning mis à jour');
+      });
+
+      // Délégation Activités
+      document.getElementById('days-grid').addEventListener('click', e => {
+        const addBtn = e.target.closest('[data-add-activity]');
+        if (addBtn) {
+          openActivityModal(Number(addBtn.dataset.addActivity));
+          return;
+        }
+        const editBtn = e.target.closest('[data-edit-act]');
+        if (editBtn) {
+          const [dayIdx, actId] = editBtn.dataset.editAct.split(':');
+          const act = state.days[Number(dayIdx)].activities.find(a => a.id === actId);
+          if (act) openActivityModal(Number(dayIdx), act);
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-act]');
+        if (delBtn) {
+          const [dayIdx, actId] = delBtn.dataset.delAct.split(':');
+          state.days[Number(dayIdx)].activities = state.days[Number(dayIdx)].activities.filter(a => a.id !== actId);
+          saveState();
+          renderActivities();
+          showToast('Activité supprimée');
+        }
+      });
+      document.getElementById('days-grid').addEventListener('change', e => {
+        const cb = e.target.closest('[data-toggle-act]');
+        if (!cb) return;
+        const [dayIdx, actId] = cb.dataset.toggleAct.split(':');
+        const act = state.days[Number(dayIdx)].activities.find(a => a.id === actId);
+        if (act) {
+          act.done = cb.checked;
+          saveState();
+          renderActivities();
+        }
+      });
+
+      // Menus (édition en direct)
+      document.getElementById('menus-list').addEventListener('input', e => {
+        const input = e.target.closest('[data-menu]');
+        if (!input) return;
+        const [dayIdx, meal] = input.dataset.menu.split(':');
+        state.days[Number(dayIdx)].menu[meal] = input.value;
+        saveState();
+      });
+
+      // Liste de courses
+      document.getElementById('grocery-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('grocery-input');
+        const cat = document.getElementById('grocery-category').value;
+        const name = input.value.trim();
+        if (!name) return;
+        state.groceries.push({ id: `g_${Date.now()}`, name, category: cat, done: false });
+        input.value = '';
+        saveState();
+        renderGroceries();
+        showToast('Article ajouté aux courses');
+      });
+      document.getElementById('grocery-list').addEventListener('change', e => {
+        const cb = e.target.closest('[data-toggle-grocery]');
+        if (!cb) return;
+        const item = state.groceries.find(g => g.id === cb.dataset.toggleGrocery);
+        if (item) {
+          item.done = cb.checked;
+          saveState();
+          renderGroceries();
+        }
+      });
+      document.getElementById('grocery-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-del-grocery]');
+        if (!btn) return;
+        state.groceries = state.groceries.filter(g => g.id !== btn.dataset.delGrocery);
+        saveState();
+        renderGroceries();
+      });
+
+      // Logement (onglet Route & Logistique synchronisé avec l'onglet Logement)
+      ['lodging-address', 'lodging-checkin', 'lodging-checkout'].forEach(id => {
+        document.getElementById(id).addEventListener('input', e => {
+          const field = id.replace('lodging-', '');
+          state.lodging[field] = e.target.value;
+          const mirror = document.getElementById(`lodging-tab-${field}`);
+          if (mirror) mirror.value = e.target.value;
+          saveState();
+        });
+      });
+
+      // Onglet Logement & Airbnb
+      document.getElementById('airbnb-url').addEventListener('input', e => {
+        state.lodging.airbnbUrl = e.target.value;
+        updateAirbnbButtonState();
+        saveState();
+      });
+      document.getElementById('btn-open-airbnb').addEventListener('click', e => {
+        const url = (state.lodging.airbnbUrl || '').trim();
+        if (!url || !/^https?:\/\//i.test(url)) {
+          e.preventDefault();
+          showToast('Veuillez d’abord coller un lien Airbnb valide (https://...)', 'error');
+        }
+      });
+      const lodgingFieldMap = {
+        'lodging-name': 'name',
+        'lodging-tab-address': 'address',
+        'lodging-tab-checkin': 'checkin',
+        'lodging-tab-checkout': 'checkout',
+        'lodging-access': 'access',
+        'lodging-wifi-name': 'wifiName',
+        'lodging-wifi-pass': 'wifiPass',
+      };
+      Object.entries(lodgingFieldMap).forEach(([elId, field]) => {
+        document.getElementById(elId).addEventListener('input', e => {
+          state.lodging[field] = e.target.value;
+          const logisticMirror = document.getElementById(`lodging-${field}`);
+          if (logisticMirror) logisticMirror.value = e.target.value;
+          saveState();
+        });
+      });
+      document.getElementById('lodging-amenity-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('lodging-amenity-input');
+        const label = input.value.trim();
+        if (!label) return;
+        state.lodging.amenities.push({ id: `am_${Date.now()}`, label, note: '', checked: false });
+        input.value = '';
+        saveState();
+        renderLodging();
+        showToast('Équipement ajouté');
+      });
+      document.getElementById('lodging-amenities-list').addEventListener('change', e => {
+        const cb = e.target.closest('[data-toggle-amenity]');
+        if (!cb) return;
+        const item = state.lodging.amenities.find(a => a.id === cb.dataset.toggleAmenity);
+        if (item) {
+          item.checked = cb.checked;
+          saveState();
+          renderLodging();
+        }
+      });
+      document.getElementById('lodging-amenities-list').addEventListener('input', e => {
+        const input = e.target.closest('[data-amenity-note]');
+        if (!input) return;
+        const idx = Number(input.dataset.amenityNote);
+        if (state.lodging.amenities[idx]) {
+          state.lodging.amenities[idx].note = input.value;
+          saveState();
+        }
+      });
+      document.getElementById('lodging-amenities-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-del-amenity]');
+        if (!btn) return;
+        state.lodging.amenities = state.lodging.amenities.filter(a => a.id !== btn.dataset.delAmenity);
+        saveState();
+        renderLodging();
+      });
+
+      // Véhicules & Route
+      document.getElementById('btn-add-vehicle').addEventListener('click', () => {
+        state.vehicles.push({
+          id: `v_${Date.now()}`,
+          name: `Voiture ${state.vehicles.length + 1}`,
+          driver: 'À définir',
+          seats: '4 places',
+          departure: 'À préciser',
+          tolls: 'À estimer',
+          notes: '',
+        });
+        saveState();
+        renderLogistics();
+      });
+      document.getElementById('vehicles-grid').addEventListener('input', e => {
+        const input = e.target.closest('[data-vehicle]');
+        if (!input) return;
+        const [idx, field] = input.dataset.vehicle.split(':');
+        state.vehicles[Number(idx)][field] = input.value;
+        saveState();
+      });
+      document.getElementById('vehicles-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-del-vehicle]');
+        if (!btn) return;
+        state.vehicles.splice(Number(btn.dataset.delVehicle), 1);
+        saveState();
+        renderLogistics();
+      });
+      document.getElementById('road-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('road-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.roadChecklist.push({ id: `r_${Date.now()}`, text, done: false });
+        input.value = '';
+        saveState();
+        renderLogistics();
+      });
+      document.getElementById('road-checklist').addEventListener('change', e => {
+        const cb = e.target.closest('[data-toggle-road]');
+        if (!cb) return;
+        const item = state.roadChecklist.find(r => r.id === cb.dataset.toggleRoad);
+        if (item) {
+          item.done = cb.checked;
+          saveState();
+          renderLogistics();
+        }
+      });
+      document.getElementById('road-checklist').addEventListener('click', e => {
+        const btn = e.target.closest('[data-del-road]');
+        if (!btn) return;
+        state.roadChecklist = state.roadChecklist.filter(r => r.id !== btn.dataset.delRoad);
+        saveState();
+        renderLogistics();
+      });
+      document.getElementById('station-notes').addEventListener('input', e => {
+        const input = e.target.closest('[data-note]');
+        if (!input) return;
+        state.stationNotes[Number(input.dataset.note)].value = input.value;
+        saveState();
+      });
+
+      // Bagages
+      document.getElementById('luggage-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-luggage-cat]');
+        if (!btn) return;
+        luggageCat = btn.dataset.luggageCat;
+        renderLuggage();
+      });
+      document.getElementById('luggage-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('luggage-input');
+        const assignee = document.getElementById('luggage-assignee').value;
+        const text = input.value.trim();
+        if (!text) return;
+        state.luggage[luggageCat].push({ id: `l_${Date.now()}`, text, assignee, done: false });
+        input.value = '';
+        saveState();
+        renderLuggage();
+      });
+      document.getElementById('luggage-items').addEventListener('change', e => {
+        const cb = e.target.closest('[data-toggle-luggage]');
+        if (!cb) return;
+        const item = state.luggage[luggageCat].find(l => l.id === cb.dataset.toggleLuggage);
+        if (item) {
+          item.done = cb.checked;
+          saveState();
+          renderLuggage();
+        }
+      });
+      document.getElementById('luggage-items').addEventListener('click', e => {
+        const btn = e.target.closest('[data-del-luggage]');
+        if (!btn) return;
+        state.luggage[luggageCat] = state.luggage[luggageCat].filter(l => l.id !== btn.dataset.delLuggage);
+        saveState();
+        renderLuggage();
+      });
+
+      // Copier résumé WhatsApp
+      document.getElementById('btn-copy-whatsapp').addEventListener('click', () => {
+        const { adult1, adult2, adult3, adult4, dog } = state.group;
+        const airbnbLine = (state.lodging.airbnbUrl || '').trim()
+          ? `🔗 Airbnb : ${state.lodging.airbnbUrl.trim()}`
+          : null;
+        const lines = [
+          `🏔️ *Séjour à La Toussuire* (30 janv. – 6 févr. 2027)`,
+          `👥 ${adult1}, ${adult2}, ${adult3}, ${adult4} + 🐾 ${dog}`,
+          `🏡 Chalet : ${state.lodging.name ? state.lodging.name + ' — ' : ''}${state.lodging.address} (Arrivée ${state.lodging.checkin} / Départ ${state.lodging.checkout})`,
+          ...(airbnbLine ? [airbnbLine] : []),
+          '',
+          '🚗 *Trajet & Véhicules :*',
+          ...state.vehicles.map(v => `• ${v.name} (${v.driver}) — ${v.departure}`),
+          '',
+          '🍲 *Dîners savoyards :*',
+          ...state.days.map((d, i) => `• ${DAYS_META[i].label} : ${d.menu.dinner}`),
+        ];
+        const summary = lines.join('\n');
+
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Résumé WhatsApp copié !');
+        } catch (err) {
+          showToast('Impossible de copier automatiquement', 'error');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Réinitialisation
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        resetModal.classList.remove('hidden');
+        resetModal.classList.add('flex');
+      });
+      document.getElementById('cancel-reset-modal').addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-reset-modal').addEventListener('click', () => {
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        resetModal.classList.add('hidden');
+        resetModal.classList.remove('flex');
+        showToast('Données réinitialisées');
+      });
+
+      // Initialisation
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
