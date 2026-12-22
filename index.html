@@ -1089,9 +1089,18 @@
 
       // Initialise la connexion et écoute les changements en direct
       async function initRealtimeSync() {
-        if (typeof __firebase_config === 'undefined') return;
         try {
-          const firebaseConfig = JSON.parse(__firebase_config);
+          const defaultFirebaseConfig = {
+            apiKey: "AIzaSyA4C3eghdMa_1JdPa9RBF-bkXh19QC4dqc",
+            authDomain: "toussuire-2027.firebaseapp.com",
+            projectId: "toussuire-2027",
+            storageBucket: "toussuire-2027.firebasestorage.app",
+            messagingSenderId: "1017139740190",
+            appId: "1:1017139740190:web:37a05ccfcb61c2af44f80f"
+          };
+          const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : defaultFirebaseConfig;
           const app = initializeApp(firebaseConfig);
           auth = getAuth(app);
           db = getFirestore(app);
