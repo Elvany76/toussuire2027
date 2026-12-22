@@ -614,9 +614,18 @@
         <div class="rounded-2xl border border-cream-300 bg-cream-50 p-4 shadow-warm-sm">
           <div class="mb-2 font-serif text-base font-bold text-sapin-800">${escapeHtml(m.day)}</div>
           <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <input data-menu="${i}:breakfast" value="${escapeHtml(m.breakfast)}" class="rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs" />
-            <input data-menu="${i}:lunch" value="${escapeHtml(m.lunch)}" class="rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs" />
-            <input data-menu="${i}:dinner" value="${escapeHtml(m.dinner)}" class="rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs" />
+            <div>
+              <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">☀️ Petit-déjeuner</label>
+              <input data-menu="${i}:breakfast" value="${escapeHtml(m.breakfast)}" placeholder="Petit-déjeuner" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">🏔️ Déjeuner</label>
+              <input data-menu="${i}:lunch" value="${escapeHtml(m.lunch)}" placeholder="Déjeuner" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">🧀 Dîner</label>
+              <input data-menu="${i}:dinner" value="${escapeHtml(m.dinner)}" placeholder="Dîner" class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3 py-2 text-xs" />
+            </div>
           </div>
         </div>
       `).join('');
