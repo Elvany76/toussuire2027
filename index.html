@@ -322,6 +322,9 @@
         <button data-tab="lodging" role="tab" aria-selected="false" class="tab-btn flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-bois-700 transition hover:bg-cream-200/70">
           <span>🏡</span> Logement
         </button>
+        <button data-tab="photos" role="tab" aria-selected="false" class="tab-btn flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-bois-700 transition hover:bg-cream-200/70">
+          <span>📸</span> Photos
+        </button>
       </div>
     </div>
   </nav>
@@ -604,6 +607,55 @@
       </div>
     </section>
 
+    <!-- ONGLET 6 : PHOTOS DU SÉJOUR -->
+    <section id="tab-photos" class="tab-panel hidden space-y-6">
+      <!-- Lien vers l'album partagé (recommandé pour tout le groupe) -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-sapin-800">📸 Album photo partagé</h2>
+            <p class="text-sm text-bois-500">Collez le lien d'un album Google Photos, iCloud, Dropbox ou Nextcloud pour que tout le groupe y dépose ses photos.</p>
+          </div>
+          <a
+            id="btn-open-album"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-braise-600 px-5 py-2.5 text-sm font-semibold text-cream-50 shadow-sm transition hover:bg-braise-500 active:scale-[0.98]"
+          >
+            Ouvrir l'album ↗
+          </a>
+        </div>
+        <div>
+          <label for="album-url" class="mb-1 block text-[11px] font-bold uppercase tracking-wide text-bois-500">Lien de l'album partagé</label>
+          <input
+            id="album-url"
+            type="url"
+            placeholder="https://photos.app.goo.gl/... ou https://www.icloud.com/sharedalbum/..."
+            class="w-full rounded-xl border border-cream-300 bg-cream-100/60 px-3.5 py-2.5 text-sm text-bois-800 placeholder:text-bois-500/60 focus:border-braise-500 focus:bg-cream-50 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Dépôt de photos souvenirs (stockage local sur cet appareil) -->
+      <div class="rounded-2xl border border-cream-300 bg-cream-50 p-5 shadow-warm">
+        <div class="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="font-serif text-xl font-bold text-bois-800">🖼️ Mur de souvenirs (local)</h2>
+            <p class="text-xs text-bois-500">Ajoutez des photos depuis votre téléphone ou ordinateur. Attention : sur GitHub Pages, ces photos restent enregistrées <strong>uniquement sur cet appareil</strong> (utilisez l'album partagé ci-dessus pour les partager avec tout le groupe).</p>
+          </div>
+          <label class="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl bg-sapin-700 px-4 py-2 text-sm font-semibold text-cream-50 shadow-sm transition hover:bg-sapin-800">
+            <span>+ Déposer des photos</span>
+            <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden" />
+          </label>
+        </div>
+
+        <div id="photos-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+          <!-- Généré en JS -->
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="mx-auto mt-6 max-w-6xl px-4 pb-10 text-center text-xs text-bois-500 sm:px-6 lg:px-8">
@@ -706,22 +758,22 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import { getFirestore, doc, setDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
     (function () {
       'use strict';
 
       const STORAGE_KEY = 'toussuire_2027_chalet_v2';
-
-      const DAYS_META = [
-        { date: '2027-01-30', label: 'Samedi 30 janv.' },
-        { date: '2027-01-31', label: 'Dimanche 31 janv.' },
-        { date: '2027-02-01', label: 'Lundi 1er févr.' },
-        { date: '2027-02-02', label: 'Mardi 2 févr.' },
-        { date: '2027-02-03', label: 'Mercredi 3 févr.' },
-        { date: '2027-02-04', label: 'Jeudi 4 févr.' },
-        { date: '2027-02-05', label: 'Vendredi 5 févr.' },
-        { date: '2027-02-06', label: 'Samedi 6 févr.' },
-      ];
+      const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+      let db = null;
+      let auth = null;
+      let currentUser = null;
+      let sharedDocRef = null;
+      let isApplyingRemoteUpdate = false;
+      let syncSaveTimer = null;
 
       const LUGGAGE_CATEGORIES = [
         { key: 'ski', label: '⛷️ Ski / Neige' },
@@ -729,6 +781,17 @@
         { key: 'pharma', label: '🩺 Trousse pharmacie' },
         { key: 'dog', label: '🐾 Équipement Chien' },
         { key: 'docs', label: '📄 Documents / Logistique' },
+      ];
+
+      const DAYS_META = [
+        { label: 'Sam. 30 janv.' },
+        { label: 'Dim. 31 janv.' },
+        { label: 'Lun. 1er févr.' },
+        { label: 'Mar. 2 févr.' },
+        { label: 'Mer. 3 févr.' },
+        { label: 'Jeu. 4 févr.' },
+        { label: 'Ven. 5 févr.' },
+        { label: 'Sam. 6 févr.' },
       ];
 
       function createDefaultState() {
@@ -755,6 +818,10 @@
               { id: 'am3', label: 'Linge de lit & serviettes', note: 'Inclus ou à apporter', checked: false },
               { id: 'am4', label: 'Chien accepté & règles', note: 'Vérifier canapé/chambres et caution', checked: false },
             ],
+          },
+          photos: {
+            albumUrl: '',
+            items: [],
           },
           days: [
             {
@@ -950,6 +1017,11 @@
               ...(parsed.lodging || {}),
               amenities: Array.isArray(parsed.lodging?.amenities) ? parsed.lodging.amenities : base.lodging.amenities,
             },
+            photos: {
+              ...base.photos,
+              ...(parsed.photos || {}),
+              items: Array.isArray(parsed.photos?.items) ? parsed.photos.items : [],
+            },
             luggage: { ...base.luggage, ...(parsed.luggage || {}) },
           };
         } catch (err) {
@@ -964,11 +1036,108 @@
       let participantFilter = 'all';
       let luggageCat = 'ski';
 
+      // Fusionne proprement les données distantes avec la structure par défaut
+      function mergeStateWithDefaults(parsed) {
+        const base = createDefaultState();
+        if (!parsed || typeof parsed !== 'object') return base;
+        return {
+          ...base,
+          ...parsed,
+          group: { ...base.group, ...(parsed.group || {}) },
+          lodging: {
+            ...base.lodging,
+            ...(parsed.lodging || {}),
+            amenities: Array.isArray(parsed.lodging?.amenities) ? parsed.lodging.amenities : base.lodging.amenities,
+          },
+          photos: {
+            ...base.photos,
+            ...(parsed.photos || {}),
+            items: Array.isArray(parsed.photos?.items) ? parsed.photos.items : [],
+          },
+          luggage: { ...base.luggage, ...(parsed.luggage || {}) },
+        };
+      }
+
+      // Enregistre l'état en local et le synchronise en temps réel pour tout le groupe
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
           showToast('Impossible de sauvegarder localement', 'error');
+        }
+
+        if (isApplyingRemoteUpdate || !currentUser || !sharedDocRef) return;
+
+        clearTimeout(syncSaveTimer);
+        syncSaveTimer = setTimeout(async () => {
+          try {
+            // Évite de dépasser la limite de taille des documents en gardant les photos locales sur l'appareil
+            const payload = {
+              ...state,
+              photos: {
+                albumUrl: state.photos?.albumUrl || '',
+                items: [],
+              },
+              updatedAt: Date.now(),
+            };
+            await setDoc(sharedDocRef, payload, { merge: true });
+          } catch (err) {
+            console.error('Erreur synchronisation temps réel:', err);
+          }
+        }, 250);
+      }
+
+      // Initialise la connexion et écoute les changements en direct
+      async function initRealtimeSync() {
+        if (typeof __firebase_config === 'undefined') return;
+        try {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          currentUser = auth.currentUser;
+          if (!currentUser) return;
+
+          sharedDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'sejour_toussuire', 'shared_state');
+
+          onSnapshot(
+            sharedDocRef,
+            (snapshot) => {
+              if (!snapshot.exists()) {
+                // Première initialisation : envoie l'état actuel vers l'espace partagé
+                saveState();
+                return;
+              }
+              const remoteData = snapshot.data();
+              if (!remoteData) return;
+              isApplyingRemoteUpdate = true;
+              const localPhotos = state.photos?.items || [];
+              state = mergeStateWithDefaults(remoteData);
+              if (localPhotos.length > 0 && (!state.photos.items || state.photos.items.length === 0)) {
+                state.photos.items = localPhotos;
+              }
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+              } catch (e) {
+                console.error('Erreur cache local:', e);
+              }
+              renderAll();
+              isApplyingRemoteUpdate = false;
+            },
+            (error) => {
+              console.error('Erreur écoute temps réel:', error);
+              showToast('Synchronisation en direct indisponible', 'error');
+            }
+          );
+        } catch (err) {
+          console.error('Erreur initialisation temps réel:', err);
         }
       }
 
@@ -1309,27 +1478,66 @@
         updateAirbnbButtonState();
 
         const list = document.getElementById('lodging-amenities-list');
-        const amenities = state.lodging.amenities || [];
+        const amenities = Array.isArray(state.lodging.amenities) ? state.lodging.amenities : [];
         list.innerHTML = amenities.length === 0
-          ? `<p class="col-span-full py-4 text-center text-sm text-bois-500">Aucun équipement ajouté.</p>`
+          ? `<p class="col-span-full py-4 text-center text-xs text-bois-500">Aucun équipement ajouté.</p>`
           : amenities.map((item, idx) => `
-            <div class="space-y-2 rounded-xl border border-cream-200 bg-cream-100/70 p-3.5">
+            <div class="space-y-2 rounded-xl border border-cream-200 bg-cream-100/70 p-3">
               <div class="flex items-center justify-between gap-2">
-                <label class="flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-semibold">
+                <label class="flex flex-1 cursor-pointer items-center gap-2 text-sm">
                   <input type="checkbox" ${item.checked ? 'checked' : ''} data-toggle-amenity="${item.id}" class="h-4 w-4 rounded accent-sapin-700" />
-                  <span class="${item.checked ? 'text-sapin-800' : 'text-bois-800'}">${escapeHtml(item.label)}</span>
+                  <span class="${item.checked ? 'font-semibold text-sapin-800' : 'font-medium text-bois-800'}">${escapeHtml(item.label)}</span>
                 </label>
-                <button type="button" data-del-amenity="${item.id}" class="text-xs text-bois-500 hover:text-braise-700">✕</button>
+                <button type="button" data-del-amenity="${item.id}" class="text-xs text-bois-500 hover:text-braise-700" title="Supprimer">✕</button>
               </div>
               <input
                 type="text"
                 value="${escapeHtml(item.note || '')}"
+                placeholder="Note (ex. confirmé avec l’hôte)..."
                 data-amenity-note="${idx}"
-                placeholder="Ajouter une note..."
-                class="w-full rounded-lg border border-cream-300 bg-cream-50 px-3 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none"
+                class="w-full rounded-lg border border-cream-300 bg-cream-50 px-2.5 py-1.5 text-xs text-bois-700 focus:border-sapin-600 focus:outline-none"
               />
             </div>
           `).join('');
+      }
+
+      function updateAlbumButtonState() {
+        const btn = document.getElementById('btn-open-album');
+        const url = (state.photos?.albumUrl || '').trim();
+        if (url && /^https?:\/\//i.test(url)) {
+          btn.href = url;
+          btn.classList.remove('opacity-60', 'pointer-events-none');
+        } else {
+          btn.href = '#';
+          btn.classList.add('opacity-60');
+        }
+      }
+
+      function renderPhotos() {
+        if (!state.photos) state.photos = { albumUrl: '', items: [] };
+        document.getElementById('album-url').value = state.photos.albumUrl || '';
+        updateAlbumButtonState();
+
+        const grid = document.getElementById('photos-grid');
+        const items = state.photos.items || [];
+        if (items.length === 0) {
+          grid.innerHTML = `<p class="col-span-full rounded-xl border border-dashed border-cream-300 bg-cream-100/60 py-10 text-center text-sm text-bois-500">Aucune photo déposée pour le moment.<br/><span class="text-xs">Cliquez sur « + Déposer des photos » pour ajouter vos souvenirs.</span></p>`;
+          return;
+        }
+        grid.innerHTML = items.map(photo => `
+          <figure class="group relative overflow-hidden rounded-2xl border border-cream-200 bg-cream-100/70 shadow-warm-sm">
+            <img src="${photo.dataUrl}" alt="${escapeHtml(photo.name || 'Photo du séjour')}" class="aspect-square w-full object-cover" />
+            <button
+              type="button"
+              data-del-photo="${photo.id}"
+              class="absolute right-2 top-2 rounded-lg bg-bois-900/70 px-2 py-1 text-xs font-bold text-cream-50 opacity-90 transition hover:bg-braise-700"
+              title="Supprimer cette photo"
+            >
+              ✕
+            </button>
+            <figcaption class="truncate px-2.5 py-1.5 text-[11px] font-medium text-bois-700">${escapeHtml(photo.name || 'Souvenir')}</figcaption>
+          </figure>
+        `).join('');
       }
 
       function renderLuggage() {
@@ -1404,6 +1612,7 @@
         renderGroceries();
         renderLogistics();
         renderLodging();
+        renderPhotos();
         renderLuggage();
       }
 
@@ -1681,6 +1890,54 @@
         renderLodging();
       });
 
+      // Onglet Photos
+      document.getElementById('album-url').addEventListener('input', e => {
+        if (!state.photos) state.photos = { albumUrl: '', items: [] };
+        state.photos.albumUrl = e.target.value;
+        updateAlbumButtonState();
+        saveState();
+      });
+      document.getElementById('btn-open-album').addEventListener('click', e => {
+        const url = (state.photos?.albumUrl || '').trim();
+        if (!url || !/^https?:\/\//i.test(url)) {
+          e.preventDefault();
+          showToast('Veuillez d’abord coller un lien d’album valide (https://...)', 'error');
+        }
+      });
+      document.getElementById('photo-upload-input').addEventListener('change', e => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        if (!state.photos) state.photos = { albumUrl: '', items: [] };
+
+        files.forEach(file => {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            state.photos.items.unshift({
+              id: `ph_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              name: file.name,
+              dataUrl: ev.target.result,
+            });
+            try {
+              saveState();
+              renderPhotos();
+              showToast('Photo ajoutée au mur !');
+            } catch (err) {
+              showToast('Espace local plein (utilisez l’album partagé)', 'error');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        e.target.value = '';
+      });
+      document.getElementById('photos-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-del-photo]');
+        if (!btn) return;
+        state.photos.items = state.photos.items.filter(p => p.id !== btn.dataset.delPhoto);
+        saveState();
+        renderPhotos();
+        showToast('Photo supprimée');
+      });
+
       // Véhicules & Route
       document.getElementById('btn-add-vehicle').addEventListener('click', () => {
         state.vehicles.push({
@@ -1835,6 +2092,7 @@
 
       // Initialisation
       renderAll();
+      initRealtimeSync();
     })();
   </script>
 </body>
