@@ -1217,6 +1217,66 @@
         document.getElementById('lodging-address').value = state.lodging.address || '';
         document.getElementById('lodging-checkin').value = state.lodging.checkin || '';
         document.getElementById('lodging-checkout').value = state.lodging.checkout || '';
+
+        const vehiclesGrid = document.getElementById('vehicles-grid');
+        vehiclesGrid.innerHTML = state.vehicles.length === 0
+          ? `<p class="col-span-full rounded-xl border border-dashed border-cream-300 bg-cream-100/60 py-6 text-center text-sm text-bois-500">Aucun véhicule ajouté pour le moment.</p>`
+          : state.vehicles.map((v, idx) => `
+            <div class="space-y-2.5 rounded-2xl border border-cream-200 bg-cream-100/70 p-4">
+              <div class="flex items-center justify-between gap-2">
+                <input
+                  type="text"
+                  value="${escapeHtml(v.name || '')}"
+                  data-vehicle="${idx}:name"
+                  class="flex-1 rounded-lg border border-cream-300 bg-cream-50 px-3 py-1.5 font-serif text-base font-bold text-bois-800 focus:border-braise-500 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-del-vehicle="${idx}"
+                  class="rounded-lg px-2 py-1 text-xs font-semibold text-bois-500 hover:bg-cream-50 hover:text-braise-700"
+                  title="Supprimer ce véhicule"
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div>
+                  <label class="mb-0.5 block text-[10px] font-bold uppercase tracking-wide text-bois-500">Conducteur</label>
+                  <input type="text" value="${escapeHtml(v.driver || '')}" data-vehicle="${idx}:driver" class="w-full rounded-lg border border-cream-300 bg-cream-50 px-2.5 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-0.5 block text-[10px] font-bold uppercase tracking-wide text-bois-500">Places</label>
+                  <input type="text" value="${escapeHtml(v.seats || '')}" data-vehicle="${idx}:seats" class="w-full rounded-lg border border-cream-300 bg-cream-50 px-2.5 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-0.5 block text-[10px] font-bold uppercase tracking-wide text-bois-500">Départ</label>
+                  <input type="text" value="${escapeHtml(v.departure || '')}" data-vehicle="${idx}:departure" class="w-full rounded-lg border border-cream-300 bg-cream-50 px-2.5 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-0.5 block text-[10px] font-bold uppercase tracking-wide text-bois-500">Péages</label>
+                  <input type="text" value="${escapeHtml(v.tolls || '')}" data-vehicle="${idx}:tolls" class="w-full rounded-lg border border-cream-300 bg-cream-50 px-2.5 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="mb-0.5 block text-[10px] font-bold uppercase tracking-wide text-bois-500">Notes (pneus, chaînes, chien)</label>
+                <input type="text" value="${escapeHtml(v.notes || '')}" data-vehicle="${idx}:notes" class="w-full rounded-lg border border-cream-300 bg-cream-50 px-2.5 py-1.5 text-xs text-bois-800 focus:border-sapin-600 focus:outline-none" />
+              </div>
+            </div>
+          `).join('');
+
+        const roadChecklist = document.getElementById('road-checklist');
+        roadChecklist.innerHTML = state.roadChecklist.length === 0
+          ? `<p class="py-3 text-center text-xs text-bois-500">Aucun point de contrôle.</p>`
+          : state.roadChecklist.map(item => `
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-cream-200 bg-cream-100/70 px-3 py-2">
+              <label class="flex flex-1 cursor-pointer items-center gap-2.5 text-xs">
+                <input type="checkbox" ${item.done ? 'checked' : ''} data-toggle-road="${item.id}" class="h-4 w-4 rounded accent-sapin-700" />
+                <span class="${item.done ? 'text-bois-500/60 line-through' : 'font-medium text-bois-800'}">${escapeHtml(item.text)}</span>
+              </label>
+              <button type="button" data-del-road="${item.id}" class="text-xs text-bois-500 hover:text-braise-700">✕</button>
+            </div>
+          `).join('');
+
         document.getElementById('station-notes').innerHTML = state.stationNotes.map((n, idx) => `
           <div class="rounded-xl border border-cream-200 bg-sapin-50/70 p-3">
             <div class="mb-1 text-xs font-bold text-sapin-800">${escapeHtml(n.label)}</div>
