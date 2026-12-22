@@ -1128,7 +1128,9 @@
 
         onSnapshot(sharedDocRef, snap => {
           if (!snap.exists()) {
-            saveState();
+            // Ne jamais écraser Firestore automatiquement avec DEFAULT_STATE :
+            // on attend une action explicite de l'utilisateur pour publier.
+            setSyncBadge('🟡 En attente (vide)');
             return;
           }
           const remote = snap.data();
